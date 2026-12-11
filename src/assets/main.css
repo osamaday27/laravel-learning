@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ===== Design tokens ===== */
+:root {
+  --bg: #F4F7F6;
+  --surface: #FFFFFF;
+  --surface-2: #E9F0EE;
+  --deep: #DCEBE7;
+  --border: #C9D8D3;
+  --text: #0B1513;
+  --muted: #4A5D57;
+  --brand: #0D4A42;
+  --brand-2: #0F6B5E;
+  --accent: #A97A08;
+  --accent-soft: #F5B82E26;
+  --on-accent: #090D0C;
+  --ok: #15803D;
+  --bad: #B91C1C;
+  --warn: #B45309;
+  --code-bg: #0E1513;
+}
+.dark {
+  --bg: #090D0C;
+  --surface: #101716;
+  --surface-2: #142220;
+  --deep: #072622;
+  --border: #1B3833;
+  --text: #F6F8F7;
+  --muted: #A7B5B0;
+  --brand: #0D4A42;
+  --brand-2: #14806F;
+  --accent: #F5B82E;
+  --accent-soft: #F5B82E1F;
+  --on-accent: #090D0C;
+  --ok: #4ADE80;
+  --bad: #F87171;
+  --warn: #FBBF24;
+  --code-bg: #060A09;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-deep: var(--deep);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --font-sans: "Inter", "Cairo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+}
+
+html, body { background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+html, body { overflow-x: clip; }
+body { min-height: 100vh; }
+/* Grid/flex children must be allowed to shrink so wide code or diagrams scroll inside their card instead of the page */
+.grid > * { min-width: 0; }
+::selection { background: var(--accent); color: #090D0C; }
+body { line-height: 1.7; }
+h1, h2, h3, h4 { line-height: 1.35; }
+
+/* ===== Reusable primitives ===== */
+@utility card { @apply bg-surface border border-line rounded-md; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 text-sm font-medium rounded-sm border transition-all duration-150 cursor-pointer select-none disabled:opacity-40 disabled:cursor-not-allowed; }
+@utility btn-primary { @apply btn bg-accent text-on-accent border-accent hover:brightness-110 active:scale-[.98]; }
+@utility btn-ghost { @apply btn bg-transparent border-line text-fg hover:bg-surface-2; }
+@utility btn-danger { @apply btn bg-transparent border-bad/50 text-bad hover:bg-bad/10; }
+@utility chip { @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-sm border border-line bg-surface-2 text-muted; }
+@utility term { @apply font-mono text-[0.85em] px-1 py-px rounded-sm bg-accent-soft text-accent whitespace-nowrap; }
+@utility h-section { @apply text-lg font-semibold flex items-center gap-2 mb-3; }
+@utility input { @apply w-full bg-bg border border-line rounded-sm px-3 py-2 text-sm text-fg placeholder:text-muted focus:outline-none focus:border-accent; }
+@utility kbd { @apply font-mono text-xs px-1.5 py-0.5 border border-line rounded-sm bg-surface-2; }
+
+/* LTR blocks inside RTL (code, terms) */
+.ltr { direction: ltr; unicode-bidi: isolate; }
+/* Code must show exactly what learners type: no ligatures (-> must not become an arrow) */
+code, pre, kbd, .font-mono, .monaco-editor { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+pre.code { direction: ltr; text-align: left; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7;
+  background: var(--code-bg); color: #D6E2DE; border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; overflow-x: auto; }
+pre.code .c { color: #6B8A82; }
+pre.code .k { color: #F5B82E; }
+pre.code .s { color: #7DD3A8; }
+
+/* Scrollbar */
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+/* Animations */
+@keyframes flow-dash { to { stroke-dashoffset: -20; } }
+.flow-dash { stroke-dasharray: 6 4; animation: flow-dash .6s linear infinite; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 var(--accent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.pulse-ring { animation: pulse-ring 1s ease-out infinite; }
+.fade-enter-active, .fade-leave-active { transition: opacity .2s, transform .2s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; transform: translateY(4px); }
+.list-enter-active, .list-leave-active { transition: all .3s ease; }
+.list-enter-from, .list-leave-to { opacity: 0; transform: scale(.7); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+
+/* Syntax highlight tokens (lightweight highlighter in utils/highlight.ts) */
+.tok-c { color: #6B8A82; font-style: italic; }
+.tok-k { color: #F5B82E; }
+.tok-s { color: #7DD3A8; }
+.tok-v { color: #93C5FD; }
+.tok-n { color: #FCA5A5; }
+.tok-t { color: #C4B5FD; }
+.tok-a { color: #F9A8D4; }
+.line-hl { background: #F5B82E1A; box-shadow: inset 3px 0 0 #F5B82E; display: inline-block; width: 100%; }

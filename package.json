@@ -1,0 +1,33 @@
+{
+  "name": "laravel-engineering-academy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc -b",
+    "validate": "esbuild scripts/validate-content.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=node_modules/.tmp/validate.mjs --log-level=warning && node node_modules/.tmp/validate.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "lucide-vue-next": "^1.0.0",
+    "mermaid": "^12.4.1",
+    "monaco-editor": "^0.58.0",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.8",
+    "vite": "^7.3.8",
+    "vue-tsc": "^3.4.1"
+  }
+}
