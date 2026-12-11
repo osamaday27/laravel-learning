@@ -26,7 +26,7 @@ const ago = (t: number) => { const m = Math.round((Date.now() - t) / 60000); if 
       <div class="relative grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div>
           <p class="text-accent text-sm"><span dir="ltr">Laravel 12 · Livewire 3 · PHP 8.2+</span></p>
-          <h1 class="text-2xl md:text-3xl font-bold mt-1">أهلًا بك في أكاديمية هندسة Laravel</h1>
+          <h1 class="text-2xl md:text-3xl font-bold mt-1">أهلًا بك في أكاديمية Bardi Code</h1>
           <p class="text-muted mt-2 leading-relaxed max-w-2xl">من أساسيات PHP حتى تصميم وتأمين واختبار تطبيقات Laravel الاحترافية: دروس تشرح <b class="text-fg">لماذا ومتى ومتى لا</b>، كود حقيقي مشروح سطرًا بسطر، مخططات تفاعلية، ومشاريع عملية.</p>
           <div class="flex flex-wrap gap-2 mt-4">
             <RouterLink v-if="continueId" :to="`/lessons/${continueId}`" class="btn-primary">{{ p.completedCount ? 'تابع التعلم' : 'ابدأ أول درس' }} <ArrowLeft :size="16" /></RouterLink>
